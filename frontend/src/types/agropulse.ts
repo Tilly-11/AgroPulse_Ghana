@@ -1,0 +1,10 @@
+export type Plot = { id: string; name: string; area_hectares: number; area_acres: number; aez: string; regime: string;
+  soil: null | { texture: string; taw_mm_per_m: number } };
+export type Day = { log_date: string; t_min_c: number | null; t_max_c: number | null; rain_mm: number | null; rain_prob_pct: number | null; et0_mm: number | null };
+export type Weather = { current: null | Record<string, number>; past_7_day_rain_mm: number; forecast: Day[];
+  alerts: { type: string; date?: string; from?: string; advice?: string }[] };
+export type Readiness = { crop: string; name: string; reason: string };
+export type Planting = { rain_5d_mm: number; safe_to_sow: Readiness[]; wait_false_start_risk: Readiness[]; irrigation_required: Readiness[] };
+export type Schedule = { crop: string; soil_estimated: boolean; schedule: { date: string; deficit_mm: number; irrigate: boolean; apply_mm: number; litres: number; reason: string }[] };
+export type Rotation = { season: string; history: string[]; recommendations: { crop: string; name: string; family: string; days: number; reason: string }[] };
+export type Crop = { id: number; code: string; name: string };

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]>=2.0
+asyncpg
+geoalchemy2
+pydantic>=2.0
+pydantic-settings
+httpx
+shapely
+tenacity
