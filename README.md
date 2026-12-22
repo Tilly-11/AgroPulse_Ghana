@@ -1,25 +1,29 @@
 # AgroPulse Ghana
 
-Hyper-local precision agronomy and smart irrigation web application tailored to Ghana's agro-ecological zones, climate patterns, and staple crops.
+Hyper-local precision agronomy, smart irrigation, and multi-season crop rotation platform tailored to Ghana's agro-ecological zones, soil profiles, and micro-climates.
 
 ## Overview
-**AgroPulse Ghana** translates live meteorological data and soil profiles into actionable farming decisions—helping farmers, extension officers, and home gardeners optimize planting windows, conserve water, and protect soil fertility across Ghana's Bimodal (Southern/Middle) and Unimodal (Northern) rainfall zones.
+**AgroPulse Ghana** translates live meteorological feeds, satellite solar/soil datasets, and FAO-56 agronomic models into actionable farming guidance. Designed for Ghanaian farmers, agricultural extension officers, and home gardeners, the platform replaces static planting calendars with real-time weather-responsive advisories across Ghana's Bimodal (Southern/Middle) and Unimodal (Northern) rainfall regimes.
 
 ## Core Features
-* **Ghana Farm & Garden Pinning:** Select any of Ghana's 16 Regions or drop a GPS pin to auto-detect your Agro-Ecological Zone and baseline soil texture.
-* **Daily Agro-Weather & Field Alerts:** Real-time weather and 7-day forecast featuring spraying/fertilizer wind windows, Harmattan desiccation alerts (Nov–Feb), and heavy-rain runoff warnings.
-* **Dynamic Planting Advisor:** Validates 5-day cumulative rainfall (≥ 20mm onset threshold) and 14-day forecasts to classify 10+ Ghanaian crops (*Maize Obatanpa, Cowpea, Groundnut, Cassava, Yam, Tomato, Pepper Legon 18, Okra, Garden Eggs, Rice*) into **Safe to Sow**, **Wait (False Start Risk)**, or **Requires Irrigation**.
-* **Smart Irrigation Rotation:** Calculates daily crop water loss ($ET_c = ET_0 \times K_c$), skips watering days when rain is forecasted, and converts water requirements into **Liters** and **15-liter watering cans**.
-* **Crop Rotation Planner:** Recommends next-season crops to replenish soil nitrogen (e.g., legumes after cereals) and break pest/disease cycles.
+* **Interactive Farm Plot Mapper:** Draw exact field or garden polygons anywhere in Ghana to calculate plot acreage/hectares via PostGIS, classify Agro-Ecological Zones, and retrieve baseline soil water-holding capacity.
+* **Daily Agro-Weather & Field Alerts:** Live weather and 7-day forecasts with Ghana-specific operational alerts, including optimal spraying/fertilizer wind windows, Harmattan desiccation warnings (Nov–Feb), and heavy-rain runoff alerts.
+* **Dynamic Planting Advisor:** Evaluates 5-day cumulative rainfall (≥ 20mm onset validation) and 14-day seasonal outlooks to classify 12+ Ghanaian crops (*Maize Obatanpa, Cowpea, Groundnut, Cassava, Yam, Tomato, Pepper Legon 18, Okra, Garden Eggs, Rice, Sorghum, Soybean*) into **Safe to Sow**, **Wait (False Start Risk)**, or **Irrigation Required**.
+* **Smart Irrigation Rotation Engine:** Computes daily crop evapotranspiration (\(ET_c = ET_0 \times K_c\)) and soil water balance, automatically adjusting watering schedules for forecasted rain and converting deficits into **mm**, **Liters**, and **15-liter watering cans**.
+* **Multi-Season Crop Rotation Planner:** Tracks plot history to recommend next-season crops that replenish soil nitrogen, interrupt pest/disease cycles, and fit Major vs. Minor season durations.
+* **Offline-First Progressive Web App (PWA):** Caches forecasts, active schedules, and crop advisories in IndexedDB/Service Workers for uninterrupted use in rural areas with intermittent connectivity.
 
-## Tech Stack (MVP)
-* **Frontend & API:** Next.js 14+ (App Router), TypeScript, Tailwind CSS
-* **Mapping:** Leaflet (`react-leaflet`)
-* **Weather & Soil Data:** Open-Meteo Forecast API & ISRIC SoilGrids REST API (free, no API keys required)
-* **Storage:** Browser `localStorage` (zero-setup persistence for saved plots)
+## Tech Stack
+* **Frontend:** Next.js 14+ (App Router), TypeScript, Tailwind CSS, Leaflet, IndexedDB (`idb`), `@ducanh2912/next-pwa`
+* **Backend:** Python 3.11+, FastAPI, SQLAlchemy (Async), GeoAlchemy2, Pydantic v2
+* **Database:** PostgreSQL + PostGIS + TimescaleDB
+* **External Data Sources:**
+  * [Open-Meteo API](https://open-meteo.com) — Primary meteorological forecasts, historical rainfall, and ET₀
+  * [NASA POWER API](https://nasa.gov) — Backup solar radiation and West African climate normals
+  * [ISRIC SoilGrids](https://soilgrids.org) — Baseline soil texture (sand/silt/clay) and organic carbon profiles
 
-## Quick Start
-
-1. **Install dependencies:**
-   ```bash
-   npm install
+## Project Structure
+```text
+agropulse-ghana/
+├── backend/       # FastAPI REST API, PostGIS models, weather/soil ingestion, & agronomy engine
+└── frontend/      # Next.js App Router UI, Leaflet polygon mapper, & offline PWA client
